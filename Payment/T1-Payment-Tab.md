@@ -12,7 +12,7 @@
 4. **行内转账行：**上下内边距16px；左侧图形容器底 `bgField`、圆角20px、内边距10px；内置图标 `userCheck`，20×20px / `iconBrand`。右侧文字组距图形12px：主文“Send to an EZB account”，17px / w500 / 行高23px / `textPrimary`；副文“Free · Arrives instantly”，15px / w400 / 行高20px / `textSecondary`，主副文间距0px。尾随箭头20px，`chevronRight` / `iconTertiary`。点击进入[T2-00 账号／邮箱页](T2-行内转账.md)。
 5. **海外转账行：**位于行内转账下方，沿用前行布局；左侧图标 `globe`，20×20px / `iconBrand`，容器样式与前行相同。主文“Send to another bank”，副文“SWIFT · USD”，文字属性同前行。点击进入[T3-01 银行信息页](T3-SWIFT转账.md)。两行间距0px，不加分隔线。
 6. **Payees 卡与标题：**位于转账入口卡下16px，铺满内容列、圆角20px，左右及顶部内边距16px；底部内边距0px，底 `bgSurfaceRaised`、模糊13。标题“Payees”，15px / w500 / 行高20px / `textSecondary`；标题底缘距首行8px。
-7. **联系人行：**最多3条，每行上下内边距16px。左侧首字母头像40px，字母15px / w600 / 行高20px / `textPrimary`，头像底 `bgField`、圆角20px；右侧文字组距头像12px。姓名或昵称17px / w500 / 行高23px / `textPrimary`；副文15px / w400 / 行高20px / `textSecondary`，显示“Last sent {金额} · {日期}”或“SWIFT · {金额} · In progress”，主副文间距0px。右侧星标为独立操作，chevron 表示转账去向，`chevronRight`20×20px / `iconTertiary`；星标`star`20×20px，已星标 `iconBrand`、未星标 `iconSecondary`，距箭头12px。点击星标不触发行点击。
+7. **联系人行：**最多3条，每行上下内边距16px。左侧首字母头像40px，字母15px / w600 / 行高20px / `textPrimary`，头像底 `bgField`、圆角20px；右侧文字组距头像12px。姓名或昵称17px / w500 / 行高23px / `textPrimary`；副文15px / w400 / 行高20px / `textSecondary`，显示“Last sent {金额} · {日期}”或“SWIFT · {金额} · In progress”，主副文间距0px。尾随 `chevronRight`20×20px / `iconTertiary` 表示转账去向；已星标时在箭头左侧12px显示 `star`20×20px / `iconBrand`，未星标时不显示星形图标。星标仅展示，不设独立点击操作。
    > 点击联系人进入对应的[行内金额页](T2-行内转账.md)或[海外金额页](T3-SWIFT转账.md)。姓名、尾号、最近交易金额与状态按接口返回展示；Mock 阶段使用合成数据。
 8. **See all：**位于联系人行下方，上下内边距14px，文字17px / w500 / 行高23px / `textBrand`，文字水平居中，与联系人行间距0px、底距0px。至少有1个联系人即显示，点击进入[T4.1 联系人列表](T4-转账联系人.md)。
 9. **Cards：**加卡后在 Payees 卡下方显示，具体内容见§3。
