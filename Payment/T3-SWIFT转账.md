@@ -25,6 +25,8 @@
 2. **搜索：**标题下14px，底 `bgField`、圆角16px、左右16px／上下15px；占位“Search country”，17px / w400 / 行高23px / `textTertiary`；左 `search`、右 `circleX`，均22×22px / `iconSecondary`，距文字12px。输入筛选国家，清除图标用于清空查询。
 3. **国家行：**搜索下14px，选项间10px；各项圆角16px、内边距16px，未选底 `bgSurface2`，选中底 `bgBrandSelected`。国家名17px / w500 / 行高23px / `textPrimary`；下2px为字段说明15px / w400 / 行高20px，未选 `textTertiary`、选中 `textSecondary`，例如“IBAN”“Account number”“Account number + ABA”。右单选圆22×22px，距文字14px；未选底 `bgControlOff`，选中底 `iconBrand`、内 `check`14×14px / `textOnBrand`。点击回填国家并关闭半框，选项与顺序按返回展示。
 
+4. **搜索无结果：**原列表区域显示 [国家与城市选择半框搜索空态](../基础组件/基础页面.md#§8-国家与城市选择半框搜索空态)。
+
 ## §3 T3-02 收款人和地址
 
 1. **页面与标题：**导航沿用基础组件，返回银行信息页；底 `bgBase`、左右16px。标题“Who gets the money?”，28px / w700 / 行高33px / `textPrimary`，距导航操作区底缘14px；下8px说明“Use the name on their bank account.”，15px / w400 / 行高20px / `textSecondary`。
@@ -46,6 +48,8 @@
 1. **容器与搜索：**容器、抓手及搜索样式沿用§2，标题改为“City”，占位改为“Search city”；标题下14px为搜索，搜索下14px为可滚动列表。
 2. **城市列表：**选项圆角16px、内边距16px，项间10px；未选底 `bgSurfaceRaised`，选中底 `bgBrandSelected`。左 `mapPin`22×22px / `iconPrimary`，距文字14px；城市名17px / w500 / 行高23px / `textPrimary`。右单选圆22×22px，未选底 `bgControlOff`、2px / `borderControl` 描边；选中底 `iconBrand`、内 `check`14×14px / `textOnBrand`，距文字14px。选中回填并关闭。
 3. **Other：**固定在列表下方，不随列表滚动；列表下32px为1px / `borderRow` 分隔线，线下12px为选项。选项底 `bgSurfaceRaised`、圆角16px、内边距16px；左 `pencil`22×22px / `iconPrimary`，距文字14px；主文“Other”，17px / w500 / 行高23px / `textPrimary`，下2px说明“Not listed? Type the city name”，15px / w400 / 行高20px / `textTertiary`。右单选圆沿用城市项。选择后回表单，City 显示 Other，下12px增加 City name 输入，字段样式沿用姓名。
+
+4. **搜索无结果：**原列表区域显示 [国家与城市选择半框搜索空态](../基础组件/基础页面.md#§8-国家与城市选择半框搜索空态)。
 
 ## §5 T3-03 金额、费用与用途
 
