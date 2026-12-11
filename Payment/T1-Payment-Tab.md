@@ -2,6 +2,8 @@
 
 > **状态：UI 校准完成。** 本文按页面从上到下、区域内从左到右描述。主方案为一张卡两行；空联系人时显示转账入口卡与 Add a payee。
 
+可点击 SVG 的布局与点击区域遵循[基础页面 §6](../基础组件/基础页面.md#§6-svg-图标与点击区域)；尺寸、间距及点击行为按下文各处标注。
+
 ## §1 Payments 首页（T1-01）
 
 1. **页面与背景：**底 `bgBase`，正文左右16px；背景与首页使用同套顶部背景图和 Logo 资产。背景图顶部裁切显示，底部渐隐至 `bgBase`；上方黑色遮罩从18%不透明度渐变到0。背景图上另有主题遮罩层，当前深色设计为 `rgba(10,22,32,0)`（全透明，不改变背景图颜色）；浅色暂按全透明处理。顶部位置按安全区与基础页面组合，不固定绝对 y 坐标；设计外围黄色框不属于应用 UI。容器规则见[基础页面](../基础组件/基础页面.md)。
@@ -10,7 +12,7 @@
 4. **行内转账行：**上下内边距16px；左侧图形容器底 `bgField`、圆角20px、内边距10px；内置图标 `userCheck`，20×20px / `iconBrand`。右侧文字组距图形12px：主文“Send to an EZB account”，17px / w500 / 行高23px / `textPrimary`；副文“Free · Arrives instantly”，15px / w400 / 行高20px / `textSecondary`，主副文间距0px。尾随箭头20px，`chevronRight` / `iconTertiary`。点击进入[T2-00 账号／邮箱页](T2-行内转账.md)。
 5. **海外转账行：**位于行内转账下方，沿用前行布局；左侧图标 `globe`，20×20px / `iconBrand`，容器样式与前行相同。主文“Send to another bank”，副文“SWIFT · USD”，文字属性同前行。点击进入[T3-01 银行信息页](T3-SWIFT转账.md)。两行间距0px，不加分隔线。
 6. **Payees 卡与标题：**位于转账入口卡下16px，铺满内容列、圆角20px，左右及顶部内边距16px；底部内边距0px，底 `bgSurfaceRaised`、模糊13。标题“Payees”，15px / w500 / 行高20px / `textSecondary`；标题底缘距首行8px。
-7. **联系人行：**最多3条，每行上下内边距16px。左侧首字母头像40px，字母15px / w600 / 行高20px / `textPrimary`，头像底 `bgField`、圆角20px；右侧文字组距头像12px。姓名或昵称17px / w500 / 行高23px / `textPrimary`；副文15px / w400 / 行高20px / `textSecondary`，显示“Last sent {金额} · {日期}”或“SWIFT · {金额} · In progress”，主副文间距0px。右侧星标为独立操作，chevron 表示转账去向，箭头20px；星标`star`20×20px，已星标 `iconBrand`、未星标 `iconSecondary`，距箭头12px。点击星标不触发行点击。
+7. **联系人行：**最多3条，每行上下内边距16px。左侧首字母头像40px，字母15px / w600 / 行高20px / `textPrimary`，头像底 `bgField`、圆角20px；右侧文字组距头像12px。姓名或昵称17px / w500 / 行高23px / `textPrimary`；副文15px / w400 / 行高20px / `textSecondary`，显示“Last sent {金额} · {日期}”或“SWIFT · {金额} · In progress”，主副文间距0px。右侧星标为独立操作，chevron 表示转账去向，`chevronRight`20×20px / `iconTertiary`；星标`star`20×20px，已星标 `iconBrand`、未星标 `iconSecondary`，距箭头12px。点击星标不触发行点击。
    > 点击联系人进入对应的[行内金额页](T2-行内转账.md)或[海外金额页](T3-SWIFT转账.md)。姓名、尾号、最近交易金额与状态按接口返回展示；Mock 阶段使用合成数据。
 8. **See all：**位于联系人行下方，上下内边距14px，文字17px / w500 / 行高23px / `textBrand`，文字水平居中，与联系人行间距0px、底距0px。至少有1个联系人即显示，点击进入[T4.1 联系人列表](T4-转账联系人.md)。
 9. **Cards：**加卡后在 Payees 卡下方显示，具体内容见§3。

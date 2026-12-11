@@ -72,7 +72,7 @@
 3. **SHA：**主文“Shared (SHA) · Recommended”，Recommended 与主文同样式；说明“You pay our {费用} fee. Other banks may deduct theirs from what they receive.”。
 4. **OUR：**主文“You pay all (OUR)”；说明“You pay {总费用} in total, including other banks’ fees. They get the full amount.”。
 5. **BEN：**主文“They pay all (BEN)”；说明“All fees come out of what they receive. We can’t tell how much in advance.”。
-6. **选择：**按当前返回方式显示选中项；点击更新选择并关闭，金额页刷新费用。取消关闭的具体手势行为待确认，不新增优惠 banner 或费用详情页。
+6. **选择：**按当前返回方式显示选中项；点击更新选择并关闭，金额页刷新费用。收起交互沿用 [基础页面半框收起交互](../基础组件/基础页面.md#§7-半框sheet收起交互)。
 
 ## §7 T3-06 复核
 
