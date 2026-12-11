@@ -5,11 +5,11 @@
 ## §1 T3-01 银行信息
 
 1. **页面与标题：**导航沿用 [EzbScaffold](../基础组件/EzbScaffold.md) 与 [EzbAppBar](../基础组件/EzbAppBar.md)，返回 Payment；底 `bgBase`、正文左右16px。标题“Their bank details”，28px / w700 / 行高33px / `textPrimary`，距导航操作区底缘14px。下8px说明“We send in US dollars by SWIFT.”，15px / w400 / 行高20px / `textSecondary`。
-2. **Country：**说明下24px，底 `bgSurfaceRaised`、圆角16px、左右16px／上下14px；标签“Country”，13px / w400 / 行高18px / `textTertiary`，下2px值17px / w500 / 行高23px / `textPrimary`；空占位“Choose a country”、`textTertiary`。右 `chevronDown`20×20px / `iconTertiary`，距文字12px。初始仅显示此字段，不预填国家；点击打开§2。
+2. **Country：**说明下24px，底 `bgSurfaceRaised`、圆角16px、左右16px／上下14px；标签“Country”，13px / w400 / 行高18px / `textTertiary`，下2px值17px / w500 / 行高23px / `textPrimary`；空占位“Choose a country”、`textTertiary`。右 `chevronDown`20×20px / `iconTertiary`，距文字12px。初始输入字段仅显示 Country，不预填国家；核对提醒卡与底部禁用 Continue 同时显示。点击打开§2。
 3. **账号字段：**选择国家后，在 Country 下12px显示 IBAN 或 Account number；底色、圆角、内边距、标签和值样式沿用 Country，手输项无下拉箭头。右 `userCheck`20×20px / `iconTertiary`，点击打开已有海外联系人半框。字段下2px显示返回的格式说明，13px / w400 / 行高18px / `textTertiary`，例如 IBAN 长度／国家前缀或“As shown on their bank statement”。
 4. **美国 ABA：**美国分支在账号下12px增加“ABA routing number”，样式沿用账号字段；下2px辅助说明“9 digits · on their cheque or bank app”，13px / w400 / 行高18px / `textTertiary`。其他国家附加字段按返回配置展示，不从样例自行补字段。
 5. **SWIFT：**前字段下12px，标签“SWIFT / BIC code”，样式沿用账号字段，手动输入。查到银行后，字段内辅助行回显“{银行名} · {城市}”，13px / w400 / 行高18px / `textTertiary`；左银行标志14×14px、圆角4px，使用返回素材，设计为示意资产，资源可用性待确认。
-6. **核对提醒：**字段组下16px，底 `bgGlass`、圆角16px、内边距16px，左 `info`20×20px / `iconBrand`，距文字12px；主文“Check these with your recipient”，17px / w600 / 行高23px / `textPrimary`，下4px说明“Money sent to a wrong account may be hard to get back.”，15px / w400 / 行高20px / `textSecondary`。
+6. **核对提醒：**初始及选国家后均显示，卡片顶缘距当前最后一个可见字段底缘16px；初始位于 Country 下，选择国家后移至银行字段组下。底 `bgGlass`、圆角16px、内边距16px，左 `info`20×20px / `iconBrand`，距文字12px；主文“Check these with your recipient”，17px / w600 / 行高23px / `textPrimary`，下4px说明“Money sent to a wrong account may be hard to get back.”，15px / w400 / 行高20px / `textSecondary`。
 7. **Continue：**固定底部操作区铺满屏宽，底 `bgBase`，左右16px、顶部16px、底部为设备安全区加8px；主按钮铺满区内宽，最小高56px、圆角28px，左右内边距24px，文字17px / w600 / 行高23px、居中，正常底 `brandPrimary`／字 `textOnBrand`，禁用底 `bgDisabled`／字 `textDisabled`。正文滚动时按钮保持固定，内容底部避让操作区。资料不完整时禁用，点击进入§3。
 
 ### 银行页状态差异
