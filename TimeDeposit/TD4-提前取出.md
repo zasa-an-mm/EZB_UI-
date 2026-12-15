@@ -1,30 +1,24 @@
 # TD4 · 提前取出
 
-> **状态：待逐页校准，可先开发。** 从[进行中详情](TD3-定存详情与到期.md)的Take out early进入；只支持整笔，不新增部分支取金额页。导航和容器引用[基础页面](../基础组件/基础页面.md)。
+> **状态：待校准。** 按半框及页面从上到下描述。来源为 [定存详情](TD3-定存详情与到期.md)，本金、已计利息、可取日期及结果按返回展示。
 
 ## §1 TD4-01 提前取出确认半框
 
-1. **前置数据：**针对当前存单先取得本金、当前已计利息和最早可取日期；请求、失败与数据失效的反馈（待校准）。不能用到期利息替代当前将损失利息，也不拿首页试算当权威试算。
-2. **覆盖原详情：**半框遮罩盖住原详情，背景变暗，原摘要保留但不可误触；表面语义色、顶部圆角和遮罩透明度（待校准），不自行创建近似色。宽窗口最大560px，矮窗口限高90%，长文字内部滚动，底部操作避让实时系统安全区。
-3. **指示与标题：**顶部居中拖拽短条，参考宽36px高5px、圆角2.5px，颜色及正式规格（待校准）。内容左右16px；标题Take out {本金} early?，22px / Semibold / 图中行高27px / `textPrimary`，正式28px差异（待校准）。标题允许长金额换行，不锁一行。
-4. **说明：**标题下8px，You get {本金} back today, but lose the {已计利息} interest earned so far. This can't be undone.，15px / Regular / 行高20px / `textSecondary`。取出本金全退，利息清零；只能整笔取出，不增加部分金额输入。到账“today”与非工作日、后台处理能力的真实语义（待校准）。
-5. **主按钮：**Take it out，警示操作；参考底为错误淡色表面，字 `feedbackError`，最小高56px、圆角28px、17px / Semibold / 行高23px。危险底色正式token及是否沿用error语义（待校准），不将文案理解为新的普通品牌按钮。
-6. **次按钮：**Keep saving，正常文字 `textPrimary`，中性表面、同高56px／圆角28px／17px Semibold／23行高；主次间8px，说明到底部操作间距（待校准）。Keep saving关闭回详情，不改变存单。
-7. **确认与认证：**Take it out后使用Face ID、PIN兜底；系统认证不另叠加载。认证取消不支取，认证失败的回落、PIN失败次数／锁定、认证过期（待校准）；安全输入使用既有安全键盘与初始化，不用系统输入法替代、不存凭据。
-8. **提交：**确认处理中防重复操作，spinner、是否禁止关闭／系统返回、试算过期和处理中页面（待校准）。真实结果未知不重复发支取请求；未知查询与恢复（待校准）。
-9. **关闭与保留：**可见取消回原详情，保留滚动位置；外点、下滑、返回手势和系统返回是否等价取消（待校准）。处理中或认证中退出不能把未完成请求视为失败或成功。
+1. **容器与标题：**覆盖原详情，底 `bgElevated`、顶部圆角24px、左右16px；顶部5px居中抓手36×5px、圆角约3px、底 `bgTrack`，抓手下20px为标题，遮罩 `bgOverlayScrim`，底部避让安全区。标题“Take out {本金} early?”，22px / w600 / 行高28px / `textPrimary`，设计行高27px差异待校准；长金额自然换行。
+2. **说明：**标题下8px，“You get {本金} back today, but lose the {已计利息} interest earned so far. This can't be undone.”，15px / w400 / 行高20px / `textSecondary`。本半框不显示部分支取金额输入。
+3. **Take it out：**说明下20px，按钮铺满半框内容宽、最小高56px、圆角28px、左右内边距24px，17px / w600 / 行高23px；底 `feedbackErrorBg`／字 `feedbackError`。点击进入系统 Face ID 认证，PIN 兜底复用 [已有验证页](../Payment/T2-行内转账.md#§6-t2-03-验证)，只替换本次提前取出的业务说明，不重复定义输入槽与安全键盘。
+4. **Keep saving：**主按钮下12px，尺寸与文字规格同主按钮，底 `bgSurface2`／字 `textPrimary`。点击收起回原详情；其他收起行为遵循 [半框通用交互](../基础组件/基础页面.md#§7-半框sheet收起交互)。
+5. **确认：**认证取消不取出，提交中防重复；成功后进入§3。未独立定稿的失败、处理中与未知结果不补造页面或文案，实际反馈按返回状态处理。
 
-## §2 TD4-01a 未满最短持有期限
+## §2 TD4-01a 未到可取日期
 
-1. **判断：**先以权威最早可取日期判断，不仅依赖本地“存满几天”计算。设计示例最短7天，正式最短期限、起算日、时区和节假日（待校准）。
-2. **半框：**标题You can take this out from {最早日期}，22px / Semibold / 图中行高27px / `textPrimary`；说明A fixed deposit has to stay in for at least {天数} days.，15px / Regular / 行高20px / `textSecondary`，间8px；Got it关闭回原详情。表面、圆角、按钮颜色与上下间距（待校准），不能仅从普通确认态复制危险按钮。
-3. **行为：**不展示可确认Take it out，不进入认证或发支取；跨日重新检查时机、服务失败、原详情按钮是否提前禁用及解释（待校准）。
+1. **容器与标题：**容器、抓手、遮罩及标题样式沿用§1；标题“You can take this out from {最早日期}”。
+2. **说明：**标题下8px，“A fixed deposit has to stay in for at least {天数} days.”，15px / w400 / 行高20px / `textSecondary`；日期与天数按返回展示，不将样例7天定义成固定期限。
+3. **Got it：**说明下20px，仅显示主按钮 Got it；尺寸沿用§1，底 `brandPrimary`／字 `textOnBrand`。点击收起回详情，不进入认证。
 
-## §3 TD4-02 取出结果
+## §3 TD4-02 已取出
 
-1. **页面结构：**状态图形、标题、说明、Done与View USD account，底 `bgBase`。图形圆盘与实际资源、顶部留白、图文间距（待校准）；标题按正式22px／行高28px，图中实例差异（待校准），金额长时自然换行。
-2. **成功文案：**{本金} is back in your account；Your fixed deposit is closed. You can use the money right away.。说明15px / Regular / 行高20px / `textSecondary`，仅真实成功后展示。本金入本人USD活期，存单Closed · Taken out early、利息0；首页总资产不可重复累加。
-3. **操作：**Done与View USD account，主次按钮最小高56px、圆角28px、文字17px / Semibold / 行高23px；主按钮 `brandPrimary`／`textOnBrand`，次操作品牌文字。Done准确返回定存主页还是原列表、系统返回清栈（待校准）；View USD account进入本人活期，不进入另一笔定存。
-4. **联动：**Active移出、Closed列表按实际取出日展示，历史详情保留本金、原利率、取出日、Paid to current account、Interest earned为0和存单号；仍可开证明，公开验真标真实但已提前取出。
-5. **异常与恢复：**该流程未独立画出支取失败、处理中、结果未知页面；其文案、操作、查询和余额刷新（待校准），不能直接复制开立成功／失败文案或补造新的结果UI。真正在途必须保留查询原操作的能力，不以网络断开推断本金已回。
-6. **安全与适配：**按钮和PIN键盘处理实时系统安全区，覆盖Android三键／手势与iOS Home Indicator；100%／200%字号、310px窄窗口、键盘开关均不遮动作。身份变化、锁定、后台与重启的在途查询和恢复（待校准），不把迟到认证结果用于另一笔存单操作。
+1. **页面与图形：**底 `bgBase`、左右24px；居中 `circleCheck`48×48px / `feedbackSuccess`，置于底 `feedbackSuccessBg`、内边距28px的圆形容器；容器顶缘距顶部安全区146px。
+2. **标题与说明：**容器下24px，“{本金} is back in your account”，28px / w700 / 行高33px / `textPrimary`、居中；下8px“Your fixed deposit is closed. You can use the money right away.”，15px / w400 / 行高20px / `textSecondary`、居中，文字自然换行。
+3. **底部操作：**固定底部、左右16px、避让设备安全区；Done 与 View USD account 间12px，均铺满操作区内宽、最小高56px、圆角28px、左右内边距24px、17px / w600 / 行高23px。Done 底 `brandPrimary`／字 `textOnBrand`；View USD account 底 `bgSurface2`／字 `textPrimary`。Done 的具体返回落点待确认；View USD account 打开本人 USD 活期。
+4. **详情：**该存单按返回显示 Closed · Taken out early，字段及证明入口沿用 [已结清详情](TD3-定存详情与到期.md#§9-td3-01be-已结清详情)。

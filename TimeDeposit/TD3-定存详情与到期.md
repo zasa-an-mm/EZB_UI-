@@ -1,101 +1,88 @@
 # TD3 · 定存详情与到期
 
-> **状态：待逐页校准，可先开发。** 包含 App 详情、改名图标与到期处理、证明预览，以及对应 PDF 和公开验真网页。页面来源为[总览／我的定存](TD1-入口与总览.md)或[开立结果](TD2-开一笔定存.md)，提前取出见[TD4](TD4-提前取出.md)。基础导航、容器见[基础页面](../基础组件/基础页面.md)。
+> **状态：待校准。** 按页面从上到下、区域内从左到右描述。金额、名称、利率、日期、存单号及状态按返回展示；包含 App 详情、证明预览、PDF 与验真网页。
 
 ## §1 TD3-01 进行中详情
 
-1. **页面与返回：**底 `bgBase`、正文左右16px，左玻璃返回回来源列表／结果；路由清栈细节（待校准）。详情为长页可滚动，不将1127px参考高度固定为运行高度，底部动作和系统安全区不遮最后一行。
-2. **顶部摘要：**内容居中排列，56px圆形用途容器、内图26px；下为本金，设计36px / Bold / 行高44px / 字距−0.5，与正式普通字号档34px差异（待校准），不新增36字号。下为“{名称} · {存期}-month fixed deposit”，17px / Medium / 图中行高22px，与正式23px差异（待校准）。无名称时展示定存图标和存期。
-3. **状态：**摘要各项间8px、底8px。Active 标签13px / Semibold / 图中行高17px，左右10px／上下4px、胶囊形、底 `feedbackSuccessBg`／字 `feedbackSuccess`；正式行高与组件映射（待校准）。主状态仅 Active／Closed，即将到期是 Active 子状态，不新增第三个顶层分段；Overdue 是仍归 Active 的异常展示。
-4. **第一信息卡：**摘要下16px，Rate、Started、Matures on；依次显示年利率、起息日期、完整到期日期。卡宽随内容列、圆角20px、左右16px／上下4px、底 `bgGlass`、设计模糊13。
-5. **第二信息卡：**上一卡下16px，At maturity、Interest at maturity、Deposit number；显示到期处理、到期利息、存单号。存单号尾随copy20px，独立点击区至少44px；复制反馈与敏感数据保护（待校准）。已计利息是否另列、实时更新时点（待校准），不能将到期利息当当前已计利息。
-6. **信息行：**标签13px / Regular / 行高18px / `textTertiary`；下2px值17px / Medium / 行高23px / `textPrimary`，上下14px、最小高72px，行间1px `borderRow`。组件说明标签为 `textSecondary` 而实例为 `textTertiary`（待校准）；长值可换行、不截断存单号。
-7. **动作卡：**再下16px，依次 Edit name and icon、Change what happens at maturity、Deposit certificate、Take out early。行最小高72px、上下8px、图文间12px；左40px容器内20px图形，主文17px / Medium / 行高23px，右chevron20px。确切业务图标及背景变体（待校准）。分别进§3、§4、§5、TD4。
-8. **资格与错误：**加载／查询失败、存单不存在或归属失效、账户锁定时显示和返回（待校准）。只有服务端确认的本人存单可执行管理，不从界面按钮推断操作权限；主题／窗口变化不重复触发管理操作。
+1. **页面与顶部图标：**导航沿用 [EzbScaffold](../基础组件/EzbScaffold.md) 与 [EzbAppBar](../基础组件/EzbAppBar.md)，返回来源列表或结果页；底 `bgBase`、正文左右16px。正文顶部居中用途图标26×26px / `iconPrimary`，置于底 `bgSurface1`、圆角28px、内边距15px的容器；距导航操作区底缘约14px（预估，待校准）。未设用途时图标为 `percent`，已设用途时沿用 [用途图标](TD2-开一笔定存.md#§5-td2-03a-用途半框)。
+2. **金额与名称：**图形容器下8px为本金，设计36px / w700 / 行高44px / 字距−0.5px / `textPrimary`，居中；下8px“{名称} · {存期}-month fixed deposit”，17px / w500 / 行高22px / `textPrimary`，居中；未设名称时仅显示存期说明。
+3. **状态：**名称下8px为 Active，13px / w600 / 行高17px，底 `feedbackSuccessBg`／字 `feedbackSuccess`，左右10px／上下4px、胶囊圆角。摘要底部内边距8px，其后16px为第一资料卡。
+4. **第一资料卡：**底 `bgGlass`、圆角20px、背景模糊13px、左右16px／上下4px；依次 Rate、Started、Matures on，值为“{年利率} a year”、起息日、完整到期日。
+5. **第二资料卡：**前卡下16px，同样式；依次 At maturity、Interest at maturity、Deposit number。存单号右 `copy`20×20px / `iconTertiary`，距文字14px、垂直居中；点击复制。
+6. **资料行：**每行上下内边距14px；标签13px / w400 / 行高18px / `textTertiary`，下2px值17px / w500 / 行高23px / `textPrimary`，行间1px / `borderRow`，不再加组间留白。长值自然换行，不设置行高度。
+7. **动作卡：**第二资料卡下16px，底 `bgGlass`、圆角20px、背景模糊13px、左右16px／上下4px。依次 Edit name and icon、Change what happens at maturity、Deposit certificate、Take out early，分别打开§3、§4、§5及 [TD4](TD4-提前取出.md)。
+8. **动作行：**每行上下内边距8px；左图标20×20px / `iconPrimary`，置于40×40px、底 `bgField`的圆形容器；从上到下矢量图为 `pencil`、`calendar`、`fileText`、`undo2`。文字组距图形12px，17px / w500 / 行高23px / `textPrimary`；右 `chevronRight`20×20px / `iconTertiary`。正文可滚动，末行避让设备安全区。
 
 ## §2 TD3-01a 即将到期
 
-1. **摘要：**主状态保持 Active，标签“Active · Ends in {天数} days”。设计说明到期7天内出现提醒；天数边界、时区及当天显示（待校准），示例5天不是固定值。
-2. **提醒：**摘要下展示“Renews on {到期日}”，说明“{本息} goes into a new {存期}-month deposit at that day's rate. You can change this until then.”；针对另外两种到期处理替换相应资金去向，不对所有人显示续存文案。提醒图形、表面、准确间距和其他两种完整文案（待校准）。
-3. **信息顺序：**Rate、Matures on、At maturity、Interest at maturity、Started、Deposit number；设计与普通详情的日期顺序不同，保留本状态顺序。字体与卡片规格同§1，不以参考938px裁切内容。
-4. **修改截止：**到期当天之前允许改到期处理；说明“until then”与“到期当天之前”的准确截止时间（待校准），不自行延长到当日末。操作入口是否全部沿用普通详情及禁用解释（待校准）。
+1. **摘要：**沿用§1，状态改为“Active · Ends in {天数} days”，仍使用成功色胶囊；天数按返回展示。
+2. **提醒卡：**摘要容器下16px，底 `bgGlass`、圆角16px、内边距16px；左 `clock`20×20px / `iconBrand`，距文字12px。主文“Renews on {到期日}”，17px / w600 / 行高23px / `textPrimary`；下4px说明“{本息} goes into a new {存期}-month deposit at that day's rate. You can change this until then.”，15px / w400 / 行高20px / `textSecondary`。其他到期处理的提醒文案按返回展示，不套用续存说明。
+3. **资料卡：**提醒下12px为首卡，依次 Rate、Matures on、At maturity；再下16px为次卡，依次 Interest at maturity、Started、Deposit number。容器、字段及复制沿用§1。该定稿未展示普通详情的动作卡，不自行补齐。
 
 ## §3 TD3-01c 编辑名称与图标
 
-1. **半框：**原详情上开半框，标题 Edit name and icon，说明 Only you see this. Your deposit doesn't change.；标题22px / Semibold，图中行高27px与正式28差异（待校准）；说明15px / Regular / 行高20px，标题下8px。底色、圆角、初始高度和外点／下滑规则（待校准）；矮窗口最高90%，内容可滚动。
-2. **输入：**Name 标准字段，带当前名称；标签13px / Regular / 行高18px、值17px / Medium / 行高23px，底 `bgField`、圆角16px、左右16px。名称为空、长度、字符、重名和多语言（待校准）。名称是显示别名，不修改开户户名、利率、本金或存单号。
-3. **图标：**与 TD2 用途同一八项：Travel／Home／Education／Car／Family／Gift／Rainy day／Just grow，两行四列、圆56px／内图24px，标签13/18、间8px；当前图标选中，变更选中表面（待校准）。
-4. **Save：**品牌主按钮56px、圆角28px、17px / Semibold / 行高23px；保存后回详情，同一对象在首页摘要、主页和列表同步展示。取消不应静默保存未确认修改；提交时点、失败保留、重试和并发覆盖（待校准）。此处选填编辑不自动要求系统键盘弹出，点 Name 再编辑；关闭时键盘和焦点恢复（待校准）。
+1. **容器与标题：**覆盖原详情，底 `bgElevated`、顶部圆角24px、左右16px；顶部5px居中抓手36×5px、圆角约3px、底 `bgTrack`，抓手下20px为标题，遮罩 `bgOverlayScrim`，底部避让安全区。标题“Edit name and icon”，22px / w600 / 行高28px / `textPrimary`（设计27px差异待校准）；下8px说明“Only you see this. Your deposit doesn't change.”，15px / w400 / 行高20px / `textSecondary`。
+2. **Name 与图标：**说明下20px为 Name 字段，字段、八项图标网格与选中／未选样式沿用 [开立用途半框](TD2-开一笔定存.md#§5-td2-03a-用途半框)。回填当前名称与图标；点击 Name 编辑。
+3. **Save：**图标区下16px为 Save，样式沿用开立用途半框 Done。点击保存并收起，更新详情及列表显示；关闭行为遵循 [半框通用交互](../基础组件/基础页面.md#§7-半框sheet收起交互)。
 
-## §4 TD3-02 修改已开存单的到期处理
+## §4 TD3-02 修改到期处理
 
-1. **入口与选项：**详情动作打开 When it matures，同[开立时的三选一半框](TD2-开一笔定存.md)，当前真实指令预选。三项名称、金额去向与视效按该屏描述，仍保留选项配色冲突标记。
-2. **认证：**选择后 Face ID 确认、PIN 兜底；这是修改已开存单指令，与开立前仅编辑本地选择不同。认证成功且业务修改成功才更新真实指令；取消和失败不显示已保存。具体成功反馈、失败／处理中状态与关闭时点（待校准）。
-3. **截止与并发：**到期当天之前允许改；具体时区、截止时刻、重复点击、同时发生到期与修改时的返回（待校准）。已结清／逾期是否禁止及错误说明（待校准），不能只隐藏按钮却信任旧页面权限。
-4. **返回：**取消半框回原详情，保持普通滚动位置；外点／下滑、认证取消后的回显和旧值恢复（待校准）。不把未返回确认的选择当服务端已生效。
+1. **半框：**由详情 Change what happens at maturity 打开，容器、标题“When it matures”、说明、三个选项、选中与未选状态均沿用 [TD2 到期处理半框](TD2-开一笔定存.md#§4-td2-03-到期处理半框)，预选当前指令。
+2. **确认：**点击选项后使用系统 Face ID 确认；PIN 兜底复用 [已有验证页](../Payment/T2-行内转账.md#§6-t2-03-验证)。业务成功后更新详情，认证取消时保持原指令；不另加未定稿的成功页。
 
 ## §5 TD3-03 存款证明 · App 预览
 
-1. **页面：**标题 Deposit certificate，左返回回来源详情，底 `bgBase`；标题样式与基础导航内置标题的最终组合（待校准），不复制一个重复标题。正文左右16px，PDF预览与验真提示上下排列，底部 Share PDF／Save to Files 独立固定。
-2. **PDF：**文件由后台生成，App 展示真实 PDF，不用前端根据字段重画证明。预览按原页比例缩放，保持白纸打印配色；缩放、翻页控件、下载失败、过期 URL、加载中与重试（待校准）。参考稿预览只是缩略，不能把缩略后的3px文字当PDF正式字号。
-3. **验真提示：**预览下12px，圆角16px、内边距16px、`bgGlass`；左shield20px、图文间12px。标题 Anyone can check it’s genuine，实例17px / Semibold / 行高23px；说明15px / Regular / 行高20px，下4px，包含本人本证明编号与验证码及 ezb.com/verify。Reminder组件描述标题15与实例17差异（待校准）。链接可点，带参数打开§7结果页；二维码同一个带参链接。
-4. **底部操作：**底栏上16px、左右16px、按钮间8px、底部8px再加实时安全区。Share PDF 品牌实底，Save to Files 品牌文字；都最小高56px、圆角28px、17px / Semibold / 行高23px。分别调系统分享／文件保存，取消返回预览，不视为失败；失败反馈与文件名（待校准）。不要将设计中的Home Indicator当按钮区固定26px安全区。
-5. **可用范围：**Active 与 Closed 均可开证明；资料权限、生成时点、语言选择、生成后是否缓存和敏感文件清理（待校准）。当前证明下载不等于验真服务已经存在，不在文档里虚构接口协议。
+1. **页面与标题：**导航返回详情，底 `bgBase`、正文左右16px；标题“Deposit certificate”，28px / w700 / 行高33px / `textPrimary`，距导航操作区底缘约14px（预估，待校准）。
+2. **PDF 预览：**标题下8px，预览水平居中、保持A4比例；当前稿纸面约278px宽、圆角约4.5px，运行时按可用宽缩放。展示返回的 PDF 文件，纸面内容沿用§6，不把缩略文字字号用于 PDF 正文。
+3. **验真指引：**预览下12px，底 `bgGlass`、圆角16px、内边距16px；左 `shield`20×20px / `iconBrand`，距文字12px。主文“Anyone can check it’s genuine”，17px / w600 / 行高23px / `textPrimary`；下4px说明“Go to ezb.com/verify and enter deposit no. {存单号} and code {验证码}. Or scan the QR code on the PDF.”，15px / w400 / 行高20px / `textSecondary`。链接带入本证明资料并打开§7／§8结果；PDF 二维码指向同一验真入口。
+4. **底部操作：**固定底栏底 `bgBase`，左右16px、顶部16px、底部安全区加8px；Share PDF 与 Save to Files 纵向排列、间8px，均铺满内容宽、最小高56px、圆角28px、左右内边距24px、17px / w600 / 行高23px。Share PDF 底 `brandPrimary`／字 `textOnBrand`；Save to Files 为品牌文字 `textBrand`、无实底。分别打开系统分享、文件保存，取消后回预览。
 
-## §6 TD3-03 存款证明 PDF 模板
+## §6 TD3-03 存款证明 PDF
 
-> 此节为服务端 PDF 的打印版式，不是 App 页面样式。模板版本包含进行中、到期结清、提前取出结清、极限长户名／大金额／长账号。
+> 本节是独立打印版式，单位为 pt，不套用 App 主题或普通页面字号。覆盖进行中、到期结清、提前取出结清及极限内容版本。
 
-1. **纸张：**A4竖版210×297mm，595×842pt、固定1页。左右页边距36pt，上33pt，内容宽523pt；页脚文字顶端距底边30pt，验真与签章块固定在页脚上方27pt。原画布794×1123px，设计注明1px=0.75pt；纸张整数舍入差异（待校准），不把画布像素当App布局值。
-2. **字体：**Inter Regular／Medium／SemiBold／Bold 嵌入 PDF。阿拉伯语后续版本字体和版式（待校准），不声称本版已支持。标题15pt Bold；户名10pt SemiBold；版块标题9pt Bold全大写、字距6%；小标签6.5pt SemiBold全大写、字距6%；字段名／值7.5pt、值Medium、本金Bold；说明7.5pt／行高11pt；页眉信息7.5pt，验真说明7pt，页脚6.5pt。未注明行高者（待校准），不自行换算。
-3. **颜色：**打印主文字#0C1B26、次文字#5B6B80、辅助#8A97A8、分隔线#E4E9F0；Logo水印4%不透明度。这些为PDF发布版式，不能借用于App私有颜色。
-4. **页眉：**左上Logo占位高30pt，正式Logo（待校准）；右侧DEPOSIT CERTIFICATE、Fixed deposit、存单号和开具时间／语言，具体对齐及中间留白按模板，未取得参数（待校准）。Logo水印居中高112pt、4%不透明度。
-5. **户名与说明：**说明句随Active／到期结清／提前取出变化，不把已结清描述为仍持有；准确三种法律文案（待校准）。ACCOUNT HOLDER下为户名，最多2行，超出省略号；公开验真页另做掩码，PDF本人户名的正式隐私规则（待校准）。
-6. **字段表：**DEPOSIT DETAILS，下附 Amounts in USD；从上到下 Deposit no.、Start date、Maturity date、Interest rate、Principal、Funding account、Status。字段名列135pt，值列自适应，单行内边距上下8pt／左右9pt，1pt描边、圆角4.5pt。户名加此七字段为限定资料，不添加主账号序号、账户类型、凭证类型／号码、产品代码、支取方式或通存通兑标志等内部字段。
-7. **三种状态：**进行中、已结清到期、已结清提前取出；字段相同，只更换说明句、状态行和开具时间。已结清仍可开证明，验真应说明真实但存单已结清；状态精确大小写与到期字段是否保留原计划日期（待校准）。
-8. **格式与极限：**金额千分位、两位小数、不带货币符号；预留999,999,999,999.99宽度。日期如13 Oct 2026，开具时间银行时区，利率4.50% p.a.；活期账号按IBAN四位分组。存单号、账号、验证码不截断不换行。超过模板支持长度时的正式处理（待校准），不得静默裁掉关键账号。
-9. **验真块：**二维码63×63pt，链接`ezb.com/verify?no=…&code=…`，扫码直达结果；编号与8位验证码配对，验证码显示XXXX-XXXX，由后台生成。模板里的名称“证明编号／存单号”目前混用，真实凭证编号是否独立于存单号、重开是否产生新凭证（待校准），不能擅定接口字段含义。
-10. **电子章：**右下角78pt直径电子章位，配签名线与Authorised signatory, EZB。正式电子章由行方提供（待校准）；虚线圈与BANK STAMP只作占位，正式PDF不出现。页脚银行法定名称、持牌信息由法务提供（待校准），页码Page 1 of 1，不发布占位法律文本。
+1. **纸张与颜色：**A4竖版210×297mm、595×842pt、固定1页；左右页边距36pt、上33pt、内容宽523pt。主字#0C1B26、次字#5B6B80、辅助#8A97A8、分隔线#E4E9F0，纸底白色。
+2. **页眉：**左上 Logo 占位高30pt，右侧“DEPOSIT CERTIFICATE”、标题“Fixed deposit”、存单号及开具时间／语言；Logo 定稿素材待提供。正文中央 Logo 水印高112pt、不透明度4%。字体 Inter，标题15pt / w700，页眉信息7.5pt / w400；未单独标注的行高沿用字体自动行高。
+3. **说明与户名：**说明句7.5pt / w400 / 行高11pt；进行中说明“This certifies that, as at the issue date, the fixed deposit below is held with EZB in the name of the account holder.”；结清版本替换为对应状态说明。小标签“ACCOUNT HOLDER”6.5pt / w600／字距6%，户名10pt / w600，最多两行、超出以省略号结束。状态说明完整文案以对应返回证明为准。
+4. **字段区标题：**“DEPOSIT DETAILS”，9pt / w700、全大写、字距6%；副说明“Amounts in USD”。字段表依次 Deposit no.、Start date、Maturity date、Interest rate、Principal、Funding account、Status；字段名列135pt、值列填充剩余宽，行内边距左右9pt／上下8pt、1pt描边、圆角4.5pt。字段名7.5pt / w400，值7.5pt / w500，本金7.5pt / w700。
+5. **状态与格式：**三种版本保留相同字段，更换说明、状态及开具时间。金额千分位、两位小数、不加币种符号；日期“{日} {月缩写} {年}”、利率“{利率}% p.a.”，活期账号按 IBAN 四位分组。开具时间按客户显示时区并带 UTC 偏移。存单号、账号、验证码及金额不换行、不截断；极限金额预留999,999,999,999.99的宽度。
+6. **验真块：**页脚上方27pt固定验真与签章区。左侧二维码63×63pt；旁列“VERIFY THIS CERTIFICATE”、说明、验证码。验真小标签6.5pt / w600、字距6%，说明7pt / w400；验证码8位、显示XXXX-XXXX。二维码带存单号及验证码直达验真结果；不在契约保存真实凭据。
+7. **签章与页脚：**右下电子章位直径78pt，配签名线与“Authorised signatory, EZB”，7pt / w400。正式电子章待提供，虚线圈和 BANK STAMP 不出现在正式文件。页脚文字顶缘距底边30pt，6.5pt / w400；左银行法定名称与持牌信息待提供，右“Page 1 of 1”。
 
 ## §7 TD3-03b 验真网页 · 输入
 
-1. **使用者与入口：**供第三方手机浏览器查看，无需登录。App链接与PDF二维码带编号和验证码直接展示结果；手动访问显示输入页。浏览器地址栏和系统状态栏是设备UI，不在网页内复制。
-2. **页首与标题：**Logo＋Certificate check。标题 Check a deposit certificate，设计24px／Bold、行高未注明；网页是否沿用App正式22/28（待校准），不自动套用。说明 Enter the certificate no. and code printed at the bottom of the certificate.，15px / Regular，行高（待校准）。正文左右16px，背景 `bgBase`、文字 `textPrimary`／`textSecondary`，浅色网页和桌面宽度（待校准）。
-3. **两个字段：**Certificate no.、Verification code，采用标准字段的标签13/18、值17/23、圆角16px、`bgField`，左右16px；上下内边距、字段间距、焦点和错误态（待校准）。初始为空，设计示例不是默认真实值。验证码显示XXXX-XXXX，允许字符、大小写与分隔符规范化（待校准）。
-4. **Check：**品牌主按钮、最小高56px、圆角28px、17px / Semibold / 行高23px；底部说明 Got a QR code? Scan it with your phone camera to skip this step.，13px / Regular，行高／间距（待校准）。必填输入时聚焦首个字段，网页端自动弹键盘受浏览器能力限制，不强造系统键盘。
-5. **验证：**编号与验证码共同有效才出摘要；空值／格式错、请求中、网络失败和带参失败回退（待校准）。不在日志记录验真凭据，不因缺一个参数直接展示其他人的证明摘要。
+1. **页首：**底 `bgBase`，正文左右16px。顶部 Logo 高24px、宽约53px，右侧“Certificate check”，13px / w400 / 自动行高 / `textSecondary`；页首左右16px，Logo 与右文分置两侧、垂直居中。浏览器地址栏与系统栏不属于网页内容。
+2. **标题与说明：**页首底缘下16px，标题“Check a deposit certificate”，28px / w700 / 自动行高 / `textPrimary`；下8px说明“Enter the certificate no. and code printed at the bottom of the certificate.”，15px / w400 / 自动行高 / `textSecondary`。
+3. **输入字段：**说明下24px为 Certificate no.，下12px为 Verification code；底 `bgField`、圆角16px、左右16px／上下14px。标签13px / w400 / 行高18px / `textTertiary`，下2px输入17px / w500 / 行高23px / `textPrimary`。显示用户输入或链接带入值，不把样例写成默认凭据。
+4. **Check：**字段下24px，主按钮最小高56px、圆角28px、左右内边距24px、17px / w600 / 行高23px，底 `brandPrimary`／字 `textOnBrand`；点击查验并显示§8对应结果。下16px说明“Got a QR code? Scan it with your phone camera to skip this step.”，13px / w400 / 自动行高 / `textTertiary`。
 
-## §8 TD3-03b 验真网页 · 真实／已结清／不匹配
+## §8 TD3-03b 验真网页 · 结果
 
-1. **真实：**成功图形circle-check，标题 This certificate is genuine，下方Certificate {编号} · issued {开具日期}。图形参考圆盘约64.48px／内图29.76px，正式规格（待校准）；标题24px与正式档位差异同§7。
-2. **摘要卡：**顶部说明下20px，圆角20px、左右16px／上下4px、`bgGlass`；Account holder（打码户名）、Amount（币种金额＋存期＋年利率）、Dates（起止日）、Status today（当前状态）。行标签13/18 `textTertiary`、值17/23 `textPrimary`、行最小72px／上下14px，标签色与组件说明差异（待校准）。只展示摘要，不显示活期余额或完整户名；掩码算法（待校准）。
-3. **核对提示：**卡下12px，“Make sure these match the certificate you were given. We never show balances or full names here.”，13px / Regular / `textTertiary`，行高（待校准）。
-4. **真实但已结束：**仍显示 genuine；黄色警示 This deposit has ended，说明到期或提前取出日期及The money is no longer in a fixed deposit.；Status today 为对应Closed子状态。警示表面、图标与两种结清完整文案（待校准）。不是把旧证明判为伪造，也不能让旧证明看起来资金仍在定存。
-5. **查不到：**We can’t match this certificate；说明Check the certificate no. and code and try again. If it still doesn’t match, the certificate may not be genuine.。Try again回输入，Contact EZB目标（待校准）；不区分编号错或验证码错。原字段保留及重新聚焦规则（待校准）。
-6. **频控：**图上After 5 wrong tries in an hour, checks are paused for 1 hour.；设计注释明确数字示意，最终次数、窗口、限制范围、恢复和暂停状态视觉（待校准），不能作为已确认风控策略。
-7. **资料时点：**证明真实性与当前存单状态分开；到期／提前取出后验证仍查当前状态。缓存有效期、撤销凭证、逾期状态与服务异常（待校准），不能将查询失败当不真实。
+1. **页首与结果图形：**页首沿用§7，内容位于页首下16px、水平居中。圆形图标容器设计约64.48×64.48px、内图约29.76×29.76px；真实使用 `circleCheck` / `feedbackSuccess`、底 `feedbackSuccessBg`，不匹配使用 `info` / `feedbackWarning`、底 `feedbackWarningBg`。此处为网页局部尺寸，非 App 结果页规格。
+2. **真实标题：**图形下12px“This certificate is genuine”，24px / w700 / 自动行高 / `textPrimary`；下12px“Certificate {编号} · issued {开具日期}”，15px / w400 / 自动行高 / `textSecondary`，均居中。
+3. **摘要卡：**说明下20px，底 `bgGlass`、圆角20px、左右16px／上下4px；依次 Account holder、Amount、Dates、Status today。字段行沿用§1资料行。值分别为掩码户名、“{币种} {金额} · {存期} at {年利率} a year”、起止日期、当前状态；卡下12px核对提示“Make sure these match the certificate you were given. We never show balances or full names here.”，13px / w400 / 自动行高 / `textTertiary`。
+4. **真实但已结清：**保留 genuine 标题；顶部说明下20px插入提醒卡，底 `bgGlass`、圆角16px、内边距16px，左 `shield`20×20px / `feedbackWarning`，距文字12px。主文“This deposit has ended”，17px / w600 / 行高23px / `textPrimary`；下4px说明“It was taken out early on {日期}. The money is no longer in a fixed deposit.”，15px / w400 / 行高20px / `textSecondary`；到期结清文案按返回展示。提醒下12px接摘要卡，Status today 显示对应 Closed 状态。
+5. **不匹配：**图形下12px标题“We can’t match this certificate”，24px / w700 / 自动行高 / `textPrimary`；下12px说明“Check the certificate no. and code and try again. If it still doesn’t match, the certificate may not be genuine.”，15px / w400 / 自动行高 / `textSecondary`、居中。说明下24px主按钮 Try again，回输入；下12px次按钮 Contact EZB，底 `bgSurface2`／字 `textPrimary`，两按钮尺寸沿用§7 Check。联系目的页待确认。
+6. **暂停说明：**不匹配页次按钮下16px显示查验暂停说明，13px / w400 / 自动行高 / `textTertiary`；次数与时长按返回配置展示，设计中5次／1小时是示意，不定义为固定规则。
 
 ## §9 TD3-01b／e 已结清详情
 
-1. **共通摘要：**顶部金额为结清本息或退回本金，名称下显示Closed · Matured或Closed · Taken out early；颜色、图形与Active区分（待校准）。已结清只留Deposit certificate动作，不显示修改指令、编辑、提前取出。
-2. **到期回活期：**Started、Matured on、Paid to current account、Rate、Interest earned、Deposit number；资金去向明确金额，不只写“已到期”。顶额为本息，信息行与§1同规格。
-3. **本息续存：**Started、Matured on、Renewed（本息合计）、Rate、Interest earned、Deposit number、New deposit（新存单号）。旧单属于Closed，新单独立Active；New deposit是否可点及跳转（待校准）。
-4. **本金续存：**同上，Renewed显示本金，另行Paid to current account显示利息，再有新存单号。不能把本金与利息都写进续存金额。
-5. **提前取出：**Started、Taken out early on、Paid to current account、Rate、Interest earned（0）、Deposit number；保留历史合同利率但不表示支付利息。列表以实际结清日期排序，顶部金额与已回活期数一致。
-6. **异常：**钱款处理未完成时是否进入Closed、利息调整、信息更正与证明生成时点（待校准），不拿预期金额覆盖真实处理结果。
+1. **摘要与动作：**沿用§1摘要布局；顶部显示该存单结清金额，未设用途时图标 `percent`。状态文案为“Closed · Matured”或“Closed · Taken out early”，定稿仍用 `feedbackSuccessBg`／`feedbackSuccess`。资料区后16px只保留 Deposit certificate 动作卡，不显示编辑或提前取出。
+2. **到期回活期：**首卡 Started、Matured on、Paid to current account；次卡 Rate、Interest earned、Deposit number；顶部为本息合计。容器与字段沿用§1。
+3. **本息续存：**首卡 Started、Matured on、Renewed；次卡 Rate、Interest earned、Deposit number、New deposit。Renewed 展示续入本息，新存单号按返回显示；未定稿编号跳转不绑定点击。
+4. **本金续存：**首卡 Started、Matured on、Renewed、Paid to current account；分别展示续存本金及回活期利息，次卡同前项。顶部按返回的结清合计展示。
+5. **提前取出：**首卡 Started、Taken out early on、Paid to current account；次卡 Rate、Interest earned、Deposit number。顶部为退回本金，利息显示返回值，样例为0。
 
-## §10 TD3-01f／g 到期未转回 · Overdue
+## §10 TD3-01f／g 到期未转回
 
-1. **触发：**到期指令需回活期的款项因本人活期冻结、只付不收等无法入账时，存单显示Overdue · not paid out，黄色状态，仍归Active并置顶。本息续存不受活期状态影响，不因此逾期；本金续存但利息无法入账时的部分成功与本金去向（待校准）。
-2. **摘要与字段：**顶额为待转金额，下面存期与状态。信息为Rate、Started、Matured on、Waiting to go to（本人USD活期尾号）、Interest earned、Deposit number；是否另展示逾期利息和应转总额拆分（待校准）。状态色用正式警示语义，精确token、标签与提示卡样式（待校准）。
-3. **活期仍受限：**提醒We couldn’t pay this out，说明到期但活期目前不能收款，钱保留在此；Move to current account禁用，下方Available once your account is back to normal，Contact us与Deposit certificate可见。联系客服落点（待校准）；App无强制处置功能。
-4. **活期已恢复：**提醒Move your money to your current account，说明不会自动再转，用户点Move {待转金额} to current account手动操作；验证同提前取出。授权、提交、处理中／未知／失败／成功后的落点和状态（待校准），不因入口已可点就自动转账。
-5. **逾期利息：**注释写“按活期利率计息（现为0）”，受限画面写“with no extra interest”；动态利率变化时文案与金额规则（待校准），不固定假定永远0。
-6. **长期未处理：**设计说明满6个月按监管要求强制处理；真实期限、计算口径、运营流程和客户说明（待校准）。本契约只记录设计要求，不把它当已核实法规或在App实现强制操作。
+1. **摘要：**布局沿用§1，顶部显示待转金额；胶囊“Overdue · not paid out”，底 `feedbackWarningBg`／字 `feedbackWarning`（设计底使用警示色16%不透明度，与正式背景14%差异待校准），尺寸沿用§1状态标签。显示在 Active 列表中。
+2. **活期受限提醒：**摘要容器下16px为提醒卡，底 `bgGlass`、圆角16px、内边距16px。左 `shield`20×20px / `feedbackWarning`、距文字12px；主文“We couldn’t pay this out”，17px / w600 / 行高23px / `textPrimary`；下4px说明“It matured on {到期日}, but your current account can’t receive money right now. The money stays here safely, with no extra interest.”，15px / w400 / 行高20px / `textSecondary`。
+3. **活期恢复提醒：**同位置主文“Move your money to your current account”；左 `shield`20×20px / `iconBrand`；说明“Your current account is back to normal. We can’t move it automatically now, so tap below. If it’s still here 6 months after it matured, we’ll handle it as regulations require.”。字号、间距同前项，说明作为页面返回文案展示，不在前端定义处置规则。
+4. **资料卡：**提醒下16px为首卡 Rate、Started、Matured on；再下16px为次卡 Waiting to go to、Interest earned、Deposit number。字段及复制样式沿用§1，Waiting to go to 显示本人 USD 活期尾号。
+5. **动作卡：**资料卡下16px，容器与行布局沿用§1；依次 Move to current account、Contact us、Deposit certificate。受限时 Move 行禁用，文字 `textDisabled`、图标 `iconSecondary`，下2px说明“Available once your account is back to normal”，15px / w400 / 行高20px / `textSecondary`；恢复后主文“Move {待转金额} to current account”，正常文字 `textPrimary`，点击使用 [TD4 认证](TD4-提前取出.md#§1-td4-01-提前取出确认半框)。三个动作左图依次 `arrowUpRight`、`info`、`download`；Contact us 目的页及转出结果页未定稿，不自行补造。
 
-## §11 TD3-04 续存后的新存单
+## §11 TD3-04 续存新存单
 
-1. **状态与编号：**续存创建一笔新存单，状态Active；不新增Renewed主状态。本金为实际续入金额，年利率采用续存当天该存期利率，不沿用旧利率。
-2. **字段：**Rate、Started、Renewed from（旧存单号）、Matures on、At maturity、Interest at maturity、Deposit number。Renewed from放Started之后，信息卡行视觉同§1；点击旧号导航（待校准）。
-3. **旧单：**进入Closed，并写清Renewed金额与New deposit新号，本金续存另写回活期利息。新旧存单互相关联，不覆盖旧历史。
-4. **到账记录：**转回活期时新增“定存到期”交易；流水详情、通知与记账时点（待校准）。用途名称／图标是否继承、续存产品停售或失败的处理（待校准）。
+1. **摘要：**沿用§1，状态为 Active；金额、年利率、日期及编号显示新存单返回值。
+2. **资料：**首卡 Rate、Started、Renewed from、Matures on；次卡 At maturity、Interest at maturity、Deposit number。Renewed from 显示旧存单号，不增加未定稿跳转。
+3. **操作：**保留§1四个动作，旧单在 Closed 中显示；新旧存单分别展示各自资料。
