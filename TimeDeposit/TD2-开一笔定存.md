@@ -1,15 +1,15 @@
 # TD2 · 开一笔定存
 
-> **状态：待校准。** 按页面从上到下、区域内从左到右描述。金额、存期、用途、日期及结果按返回展示；不将样例金额与利率写成固定业务规则。
+> **状态：UI 校准完成。** 按页面从上到下、区域内从左到右描述。金额、存期、用途、日期及结果按返回展示；不将样例金额与利率写成固定业务规则。
 
 ## §1 TD2-02 金额与试算
 
-1. **页面与标题：**导航沿用 [EzbScaffold](../基础组件/EzbScaffold.md) 与 [EzbAppBar](../基础组件/EzbAppBar.md)，返回定存主页；底 `bgBase`、正文左右16px。标题“How much to put in?”，28px / w700 / 行高33px / `textPrimary`，距导航操作区底缘约14px（预估，待校准）。
-2. **金额输入：**标题下16px，底 `bgSurfaceRaised`、设计圆角14px（与正式16px档位差异待校准）、左右16px／上下14px。左币种符号与金额均34px / w700 / 行高40px，符号 `textSecondary`、金额 `textPrimary`，间4px。预填主页金额并全选，首次进入自动聚焦，使用系统小数键盘；存期与用途同时带入。
+1. **页面与标题：**导航沿用 [EzbScaffold](../基础组件/EzbScaffold.md) 与 [EzbAppBar](../基础组件/EzbAppBar.md)，返回定存主页；底 `bgBase`、正文左右16px。标题“How much to put in?”，28px / w700 / 行高33px / `textPrimary`，距导航操作区底缘约14px。
+2. **金额输入：**标题下16px，底 `bgSurfaceRaised`、设计圆角16px、左右16px／上下14px。左币种符号与金额均34px / w700 / 行高40px，符号 `textSecondary`、金额 `textPrimary`，间4px。预填主页金额并全选，首次进入自动聚焦，使用系统小数键盘；存期与用途同时带入。
 3. **余额说明：**金额框下8px显示“Available {可用余额} · Minimum {起存额}”，13px / w400 / 行高18px / `textSecondary`。
 4. **资料卡：**余额说明下20px，底 `bgGlass`、圆角20px、背景模糊13px、左右16px／上下6px；卡内从上到下为 Term、Saving for、At maturity、Interest at maturity、Back on {到期日}。各行上下内边距12px、行间0px，标签左对齐15px / w400 / 行高20px / `textSecondary`；值右对齐15px / w600 / 行高20px / `textPrimary`，距标签至少12px。
 5. **可编辑行：**Term 值“{存期} · {年利率}”，Saving for 值为用途名、未选时“Add · Optional”，At maturity 值为当前到期处理，初始“Renew with interest”。三行尾随 `chevronRight`16×16px / `iconTertiary`，距值12px；分别点击打开§3、§5、§4，选择后回填原页。末两行只展示到期利息与本息合计，无箭头。
-6. **Continue：**固定在系统键盘上方约12px、左右16px（间距预估，待校准），按钮铺满内容宽、最小高56px、圆角28px、左右内边距24px，17px / w600 / 行高23px。正常底 `brandPrimary`／字 `textOnBrand`，金额无效时底 `bgDisabled`／字 `textDisabled`、不可点击；点击进入§6，正文可滚动且避让键盘与按钮。
+6. **Continue：**固定在系统键盘上方约12px、左右16px，按钮铺满内容宽、最小高56px、圆角28px、左右内边距24px，17px / w600 / 行高23px。正常底 `brandPrimary`／字 `textOnBrand`，金额无效时底 `bgDisabled`／字 `textDisabled`、不可点击；点击进入§6，正文可滚动且避让键盘与按钮。
 
 ## §2 TD2-02a／b 金额状态差异
 
@@ -19,7 +19,7 @@
 
 ## §3 TD2-01 选存期半框
 
-1. **容器与标题：**覆盖金额页，底 `bgElevated`、顶部圆角24px、左右16px；顶部5px居中抓手36×5px、圆角约3px、底 `bgTrack`，抓手下20px为标题。遮罩 `bgOverlayScrim`，底部避让设备安全区。标题“Choose a term”，22px / w600 / 行高28px / `textPrimary`；下8px说明“The rate is fixed for the whole term.”，15px / w400 / 行高20px / `textSecondary`。设计标题行高27px与正式28px冲突，待校准。
+1. **容器与标题：**覆盖金额页，底 `bgElevated`、顶部圆角24px、左右16px；顶部5px居中抓手36×5px、圆角约3px、底 `bgTrack`，抓手下20px为标题。遮罩 `bgOverlayScrim`，底部避让设备安全区。标题“Choose a term”，22px / w600 / 行高28px / `textPrimary`；下8px说明“The rate is fixed for the whole term.”，15px / w400 / 行高20px / `textSecondary`。
 2. **选项：**说明底缘下20px为首个选项容器，项间8px；圆角16px、内边距16px。主文“{存期} · {年利率} a year”，17px / w500 / 行高23px / `textPrimary`；下2px说明“Ends {到期日}”，15px / w400 / 行高20px。右单选圆22×22px、距文字14px；未选项底 `bgSurfaceRaised`、副文 `textTertiary`，单选圆底 `bgControlOff`、2px / `borderControl` 描边；选中项底 `bgBrandSelected`、副文 `textSecondary`，单选圆底 `iconBrand`、内 `check`14×14px / `textOnBrand`。左侧 `calendar`22×22px / `iconPrimary`，距文字组14px。
 3. **选择：**带入当前存期，列表展示返回的可售存期；点击选项即回填、更新试算并收起，不另设必经选存期整页。收起遵循 [半框通用交互](../基础组件/基础页面.md#§7-半框sheet收起交互)。
 
@@ -34,7 +34,7 @@
 
 ## §5 TD2-03a 用途半框
 
-1. **容器与标题：**容器、抓手与遮罩沿用§3；标题“What are you saving for?”，22px / w600 / 行高28px / `textPrimary`（设计27px差异待校准）。下8px说明“Optional. You can change the name and icon any time.”，15px / w400 / 行高20px / `textSecondary`。
+1. **容器与标题：**容器、抓手与遮罩沿用§3；标题“What are you saving for?”，22px / w600 / 行高28px / `textPrimary`。下8px说明“Optional. You can change the name and icon any time.”，15px / w400 / 行高20px / `textSecondary`。
 2. **Name：**说明下20px，底 `bgField`、圆角16px、左右16px／上下14px；标签“Name”，13px / w400 / 行高18px / `textTertiary`，下2px名称17px / w500 / 行高23px / `textPrimary`。回填已有名称，点击输入框编辑，不自动弹键盘。
 3. **图标区：**字段下16px为图标区，区内顶部10px、底部8px；两行四列等分，行间16px。圆形容器56×56px、内图24×24px，容器下8px为标签，13px / w400 / 行高18px / `textPrimary`、居中。未选底 `bgField`／图标 `iconPrimary`，选中底 `brandPrimary`／图标 `iconOnBrand`。
 4. **图标内容：**按行从左到右：Travel／Home／Education／Car，Family／Gift／Rainy day／Just grow；矢量图分别 `plane`／`house`／`graduationCap`／`car`／`baby`／`gift`／`umbrella`／`trendingUp`。点击切换当前用途图标。

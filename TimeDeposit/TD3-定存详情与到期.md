@@ -1,10 +1,10 @@
 # TD3 · 定存详情与到期
 
-> **状态：待校准。** 按页面从上到下、区域内从左到右描述。金额、名称、利率、日期、存单号及状态按返回展示；包含 App 详情、证明预览、PDF 与验真网页。
+> **状态：UI 校准完成。** 按页面从上到下、区域内从左到右描述。金额、名称、利率、日期、存单号及状态按返回展示；包含 App 详情、证明预览、PDF 与验真网页。
 
 ## §1 TD3-01 进行中详情
 
-1. **页面与顶部图标：**导航沿用 [EzbScaffold](../基础组件/EzbScaffold.md) 与 [EzbAppBar](../基础组件/EzbAppBar.md)，返回来源列表或结果页；底 `bgBase`、正文左右16px。正文顶部居中用途图标26×26px / `iconPrimary`，置于底 `bgSurface1`、圆角28px、内边距15px的容器；距导航操作区底缘约14px（预估，待校准）。未设用途时图标为 `percent`，已设用途时沿用 [用途图标](TD2-开一笔定存.md#§5-td2-03a-用途半框)。
+1. **页面与顶部图标：**导航沿用 [EzbScaffold](../基础组件/EzbScaffold.md) 与 [EzbAppBar](../基础组件/EzbAppBar.md)，返回来源列表或结果页；底 `bgBase`、正文左右16px。正文顶部居中用途图标26×26px / `iconPrimary`，置于底 `bgSurface1`、圆角28px、内边距15px的容器；距导航操作区底缘约14px。未设用途时图标为 `percent`，已设用途时沿用 [用途图标](TD2-开一笔定存.md#§5-td2-03a-用途半框)。
 2. **金额与名称：**图形容器下8px为本金，设计36px / w700 / 行高44px / 字距−0.5px / `textPrimary`，居中；下8px“{名称} · {存期}-month fixed deposit”，17px / w500 / 行高22px / `textPrimary`，居中；未设名称时仅显示存期说明。
 3. **状态：**名称下8px为 Active，13px / w600 / 行高17px，底 `feedbackSuccessBg`／字 `feedbackSuccess`，左右10px／上下4px、胶囊圆角。摘要底部内边距8px，其后16px为第一资料卡。
 4. **第一资料卡：**底 `bgGlass`、圆角20px、背景模糊13px、左右16px／上下4px；依次 Rate、Started、Matures on，值为“{年利率} a year”、起息日、完整到期日。
@@ -21,7 +21,7 @@
 
 ## §3 TD3-01c 编辑名称与图标
 
-1. **容器与标题：**覆盖原详情，底 `bgElevated`、顶部圆角24px、左右16px；顶部5px居中抓手36×5px、圆角约3px、底 `bgTrack`，抓手下20px为标题，遮罩 `bgOverlayScrim`，底部避让安全区。标题“Edit name and icon”，22px / w600 / 行高28px / `textPrimary`（设计27px差异待校准）；下8px说明“Only you see this. Your deposit doesn't change.”，15px / w400 / 行高20px / `textSecondary`。
+1. **容器与标题：**覆盖原详情，底 `bgElevated`、顶部圆角24px、左右16px；顶部5px居中抓手36×5px、圆角约3px、底 `bgTrack`，抓手下20px为标题，遮罩 `bgOverlayScrim`，底部避让安全区。标题“Edit name and icon”，22px / w600 / 行高28px / `textPrimary`；下8px说明“Only you see this. Your deposit doesn't change.”，15px / w400 / 行高20px / `textSecondary`。
 2. **Name 与图标：**说明下20px为 Name 字段，字段、八项图标网格与选中／未选样式沿用 [开立用途半框](TD2-开一笔定存.md#§5-td2-03a-用途半框)。回填当前名称与图标；点击 Name 编辑。
 3. **Save：**图标区下16px为 Save，样式沿用开立用途半框 Done。点击保存并收起，更新详情及列表显示；关闭行为遵循 [半框通用交互](../基础组件/基础页面.md#§7-半框sheet收起交互)。
 
@@ -32,7 +32,7 @@
 
 ## §5 TD3-03 存款证明 · App 预览
 
-1. **页面与标题：**导航返回详情，底 `bgBase`、正文左右16px；标题“Deposit certificate”，28px / w700 / 行高33px / `textPrimary`，距导航操作区底缘约14px（预估，待校准）。
+1. **页面与标题：**导航返回详情，底 `bgBase`、正文左右16px；标题“Deposit certificate”，28px / w700 / 行高33px / `textPrimary`，距导航操作区底缘约14px。
 2. **PDF 预览：**标题下8px，预览水平居中、保持A4比例；当前稿纸面约278px宽、圆角约4.5px，运行时按可用宽缩放。展示返回的 PDF 文件，纸面内容沿用§6，不把缩略文字字号用于 PDF 正文。
 3. **验真指引：**预览下12px，底 `bgGlass`、圆角16px、内边距16px；左 `shield`20×20px / `iconBrand`，距文字12px。主文“Anyone can check it’s genuine”，17px / w600 / 行高23px / `textPrimary`；下4px说明“Go to ezb.com/verify and enter deposit no. {存单号} and code {验证码}. Or scan the QR code on the PDF.”，15px / w400 / 行高20px / `textSecondary`。链接带入本证明资料并打开§7／§8结果；PDF 二维码指向同一验真入口。
 4. **底部操作：**固定底栏底 `bgBase`，左右16px、顶部16px、底部安全区加8px；Share PDF 与 Save to Files 纵向排列、间8px，均铺满内容宽、最小高56px、圆角28px、左右内边距24px、17px / w600 / 行高23px。Share PDF 底 `brandPrimary`／字 `textOnBrand`；Save to Files 为品牌文字 `textBrand`、无实底。分别打开系统分享、文件保存，取消后回预览。
@@ -75,7 +75,7 @@
 
 ## §10 TD3-01f／g 到期未转回
 
-1. **摘要：**布局沿用§1，顶部显示待转金额；胶囊“Overdue · not paid out”，底 `feedbackWarningBg`／字 `feedbackWarning`（设计底使用警示色16%不透明度，与正式背景14%差异待校准），尺寸沿用§1状态标签。显示在 Active 列表中。
+1. **摘要：**布局沿用§1，顶部显示待转金额；胶囊“Overdue · not paid out”，底 `feedbackWarningBg`／字 `feedbackWarning`，尺寸沿用§1状态标签。显示在 Active 列表中。
 2. **活期受限提醒：**摘要容器下16px为提醒卡，底 `bgGlass`、圆角16px、内边距16px。左 `shield`20×20px / `feedbackWarning`、距文字12px；主文“We couldn’t pay this out”，17px / w600 / 行高23px / `textPrimary`；下4px说明“It matured on {到期日}, but your current account can’t receive money right now. The money stays here safely, with no extra interest.”，15px / w400 / 行高20px / `textSecondary`。
 3. **活期恢复提醒：**同位置主文“Move your money to your current account”；左 `shield`20×20px / `iconBrand`；说明“Your current account is back to normal. We can’t move it automatically now, so tap below. If it’s still here 6 months after it matured, we’ll handle it as regulations require.”。字号、间距同前项，说明作为页面返回文案展示，不在前端定义处置规则。
 4. **资料卡：**提醒下16px为首卡 Rate、Started、Matured on；再下16px为次卡 Waiting to go to、Interest earned、Deposit number。字段及复制样式沿用§1，Waiting to go to 显示本人 USD 活期尾号。

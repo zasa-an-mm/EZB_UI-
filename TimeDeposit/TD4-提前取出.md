@@ -1,10 +1,10 @@
 # TD4 · 提前取出
 
-> **状态：待校准。** 按半框及页面从上到下描述。来源为 [定存详情](TD3-定存详情与到期.md)，本金、已计利息、可取日期及结果按返回展示。
+> **状态：UI 校准完成。** 按半框及页面从上到下描述。来源为 [定存详情](TD3-定存详情与到期.md)，本金、已计利息、可取日期及结果按返回展示。
 
 ## §1 TD4-01 提前取出确认半框
 
-1. **容器与标题：**覆盖原详情，底 `bgElevated`、顶部圆角24px、左右16px；顶部5px居中抓手36×5px、圆角约3px、底 `bgTrack`，抓手下20px为标题，遮罩 `bgOverlayScrim`，底部避让安全区。标题“Take out {本金} early?”，22px / w600 / 行高28px / `textPrimary`，设计行高27px差异待校准；长金额自然换行。
+1. **容器与标题：**覆盖原详情，底 `bgElevated`、顶部圆角24px、左右16px；顶部5px居中抓手36×5px、圆角约3px、底 `bgTrack`，抓手下20px为标题，遮罩 `bgOverlayScrim`，底部避让安全区。标题“Take out {本金} early?”，22px / w600 / 行高28px / `textPrimary`；长金额自然换行。
 2. **说明：**标题下8px，“You get {本金} back today, but lose the {已计利息} interest earned so far. This can't be undone.”，15px / w400 / 行高20px / `textSecondary`。本半框不显示部分支取金额输入。
 3. **Take it out：**说明下20px，按钮铺满半框内容宽、最小高56px、圆角28px、左右内边距24px，17px / w600 / 行高23px；底 `feedbackErrorBg`／字 `feedbackError`。点击进入系统 Face ID 认证，PIN 兜底复用 [已有验证页](../Payment/T2-行内转账.md#§6-t2-03-验证)，只替换本次提前取出的业务说明，不重复定义输入槽与安全键盘。
 4. **Keep saving：**主按钮下12px，尺寸与文字规格同主按钮，底 `bgSurface2`／字 `textPrimary`。点击收起回原详情；其他收起行为遵循 [半框通用交互](../基础组件/基础页面.md#§7-半框sheet收起交互)。
